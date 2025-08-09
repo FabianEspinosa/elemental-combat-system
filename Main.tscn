@@ -1,0 +1,246 @@
+[gd_scene load_steps=11 format=3 uid="uid://br6qw6x3ibedk"]
+
+[ext_resource type="Script" uid="uid://t6328o6rsjpb" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://cwffkv0bbulmu" path="res://sprites/Svq2GF.png" id="2_cm0pq"]
+[ext_resource type="Texture2D" uid="uid://de8d2gupv0wtl" path="res://sprites/tree-removebg-preview.png" id="2_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://cnv4l8tlid3qd" path="res://sprites/cloud.png" id="3_r0du0"]
+[ext_resource type="Texture2D" uid="uid://dqlbe3swjdaac" path="res://sprites/mage_guardian-red.png" id="5_fos0i"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_trn2v"]
+font_size = 13
+font_color = Color(0.106892, 2.14182e-05, 0.485693, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uu6xs"]
+font_size = 24
+font_color = Color(1, 0.0901961, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lgr22"]
+font_color = Color(0.00510205, 0, 0.772669, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fos0i"]
+font_color = Color(0.941176, 0.219608, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dxm6"]
+font_color = Color(0.941176, 0.219608, 0, 1)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Main" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_glv2v")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -387.0
+offset_right = 558.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cm0pq")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Main"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -327.0
+offset_top = -166.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="LogContainer" type="VBoxContainer" parent="Main/ScrollContainer"]
+layout_mode = 2
+tooltip_text = "Log"
+
+[node name="GameLog" type="Label" parent="Main/ScrollContainer/LogContainer"]
+custom_minimum_size = Vector2(328, 112)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_trn2v")
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Main"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_top = -2.0
+offset_right = 65.0
+offset_bottom = 69.0
+grow_horizontal = 2
+text = "Player Turn
+"
+label_settings = SubResource("LabelSettings_uu6xs")
+
+[node name="PlayerHP" type="Label" parent="Main"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 327.0
+offset_right = 306.0
+offset_bottom = 350.0
+label_settings = SubResource("LabelSettings_lgr22")
+
+[node name="TreeHP" type="Label" parent="Main"]
+layout_mode = 0
+offset_left = 879.0
+offset_top = 315.0
+offset_right = 919.0
+offset_bottom = 338.0
+label_settings = SubResource("LabelSettings_fos0i")
+
+[node name="CloudStatus" type="Label" parent="Main"]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 190.0
+offset_right = 904.0
+offset_bottom = 213.0
+label_settings = SubResource("LabelSettings_3dxm6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -85.5
+offset_right = 227.0
+offset_bottom = 85.5
+grow_vertical = 2
+
+[node name="FuegoBtn" type="Button" parent="Main/VBoxContainer"]
+layout_mode = 2
+text = "Fire"
+
+[node name="AguaBtn" type="Button" parent="Main/VBoxContainer"]
+layout_mode = 2
+text = "Aqua
+"
+
+[node name="RayoBtn" type="Button" parent="Main/VBoxContainer"]
+layout_mode = 2
+text = "Lighting"
+
+[node name="AtaqueBtn" type="Button" parent="Main/VBoxContainer"]
+layout_mode = 2
+text = "Atacar
+"
+
+[node name="PotionBtn" type="Button" parent="Main/VBoxContainer"]
+layout_mode = 2
+text = "\"Poción (\" + str(potions) + \")\""
+
+[node name="TargetContainer" type="VBoxContainer" parent="Main"]
+layout_mode = 1
+offset_left = 1.0
+offset_top = 422.0
+offset_right = 77.0
+offset_bottom = 558.0
+
+[node name="TreeTargetBtn" type="Button" parent="Main/TargetContainer"]
+layout_mode = 2
+text = "Tree
+"
+
+[node name="Cloud1TargetBtn" type="Button" parent="Main/TargetContainer"]
+layout_mode = 2
+text = "Nube 1"
+
+[node name="Cloud2TargetBtn" type="Button" parent="Main/TargetContainer"]
+layout_mode = 2
+text = "Nube 2"
+
+[node name="CancelBtn" type="Button" parent="Main/TargetContainer"]
+layout_mode = 2
+text = "Cancelar
+"
+
+[node name="VictoryScreen" type="Control" parent="Main"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Main/VictoryScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -11.5
+offset_right = 57.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "!HAS GANADO!"
+
+[node name="DefeatScreen" type="Control" parent="Main"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Main/DefeatScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -11.5
+offset_right = 56.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "!HAS MUERTO!"
+
+[node name="GameArea" type="Control" parent="Main"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TreeSprite" type="Sprite2D" parent="Main/GameArea"]
+position = Vector2(851, 501)
+scale = Vector2(1.40476, 1.40476)
+texture = ExtResource("2_uu6xs")
+flip_h = true
+
+[node name="Cloud1Sprite" type="Sprite2D" parent="Main/GameArea"]
+position = Vector2(743, 306)
+scale = Vector2(0.419831, 0.448944)
+texture = ExtResource("3_r0du0")
+
+[node name="Cloud2Sprite" type="Sprite2D" parent="Main/GameArea"]
+position = Vector2(1005, 317)
+scale = Vector2(0.481757, 0.588028)
+texture = ExtResource("3_r0du0")
+flip_h = true
+
+[node name="PlayerSprite" type="Sprite2D" parent="Main/GameArea"]
+position = Vector2(432, 556)
+scale = Vector2(3.05556, 3.05556)
+texture = ExtResource("5_fos0i")
+region_enabled = true
+region_rect = Rect2(10, 1, 45, 61)
